@@ -45,6 +45,31 @@ pip freeze
 pip install -r requirements.txt
 cd odoo
 python setup.py install
+cd ..
 
+# Start odoo
+pip freeze
+odoo
+ls /home/odoo/.local/share/Odoo/
+
+exit
+
+# (as root)
+mkdir /etc/odoo
+vi /etc/odoo/odoo.conf
+[options]
+admin_passwd = admin
+addons_path = /opt/odoo/src/enterprise,/opt/odoo/odoo/addons,/opt/odoo/src/custom-addons
+db_host = localhost
+db_port = 5432
+db_user = odoo
+db_password = odoo
+log_level = info
+logfile = /var/log/odoo/odoo.log
+max_cron_threads = 1
+proxy_mode = True
+# workers =  (2 x # of proc + 1)
+workers = 3
+xmlrpc_interface = 127.0.0.1
 
 ```
