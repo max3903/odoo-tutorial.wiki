@@ -85,7 +85,7 @@ cd /opt/odoo
 odoo -c /etc/odoo/debug.conf
 
 # (as root) Start Odoo as a service
-vi /etc/systemd/system/odoo
+vi /etc/systemd/system/odoo.service
 [Unit]
 Description=Odoo
 
