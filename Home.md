@@ -105,4 +105,65 @@ tail -f /var/log/odoo/odoo.log
 systemctl status odoo
 systemctl enable odoo
 systemctl status odoo
+
+# Configure Nginx
+vi /etc/nginx/sites-available/odoo
+## Odoo Backend ##
+upstream odooerp {
+    server 127.0.0.1:8069;
+}
+
+upstream odooim {
+    server 127.0.0.1:8072;
+}
+
+## https site##
+server {
+    listen      443 default_server;
+    server_name 68.183.161.193;
+    root        /usr/share/nginx/html;
+    index       index.html index.htm;
+    client_max_body_size 	20M;
+
+    # log files
+    access_log  /var/log/nginx/odoo.access.log;
+    error_log   /var/log/nginx/odoo.error.log;
+
+    # proxy buffers
+    proxy_buffers 16 64k;
+    proxy_buffer_size 128k;
+
+    ## odoo proxypass with https ##
+    location / {
+        proxy_pass  http://odooerp;
+        # force timeouts if the backend dies
+        proxy_next_upstream error timeout invalid_header http_500 http_502 http_503 http_504;
+        proxy_redirect off;
+
+        # set headers
+        proxy_set_header    Host            $host;
+        proxy_set_header    X-Real-IP       $remote_addr;
+        proxy_set_header    X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header    X-Forwarded-Proto https;
+    }
+
+    location /longpolling {
+        proxy_pass  http://odooim;
+    }
+
+    # cache some static data in memory for 60mins
+    location ~* /web/static/ {
+        proxy_cache_valid 200 60m;
+        proxy_buffering on;
+        expires 864000;
+        proxy_pass http://odooerp;
+    }
+}
+
+## http redirects to https ##
+server {
+    listen      80;
+    server_name 68.183.161.193;
+
+}
 ```
