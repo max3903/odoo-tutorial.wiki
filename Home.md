@@ -78,9 +78,27 @@ mkdir /var/log/odoo
 chown -R odoo:odoo /etc/odoo
 chown -R odoo:odoo /var/log/odoo
 
-# Start Odoo
+# Start Odoo manually
 su - odoo
 cd /opt/odoo
 . env/bin/activate
 odoo -c /etc/odoo/debug.conf
+
+# (as root) Start Odoo as a service
+vi /etc/systemd/system/odoo
+[Unit]
+Description=Odoo
+
+[Service]
+User=odoo
+Group=odoo
+WorkingDirectory=/opt/odoo
+ExecStart=/opt/odoo/env/bin/odoo -c /etc/odoo/odoo.conf
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+
+systemctl daemon-reload
+service odoo start
 ```
