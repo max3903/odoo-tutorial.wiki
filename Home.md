@@ -72,4 +72,7 @@ proxy_mode = True
 workers = 3
 xmlrpc_interface = 127.0.0.1
 
+mkdir /var/log/odoo
+chown -R odoo:odoo /etc/odoo
+chown -R odoo:odoo /var/log/odoo
 ```
