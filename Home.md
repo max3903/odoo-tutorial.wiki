@@ -18,8 +18,9 @@ psql
 pass: odoo
 \q
 psql -h localhost -U odoo template1
+exit
 
-# Add system user
+# (as root) Add system user
 adduser odoo
 pass: odoo
 ```
