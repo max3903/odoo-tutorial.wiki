@@ -101,6 +101,7 @@ WantedBy=multi-user.target
 
 systemctl daemon-reload
 service odoo start
+tail -f /var/log/odoo/odoo.log
 systemctl status odoo
 systemctl enable odoo
 systemctl status odoo
