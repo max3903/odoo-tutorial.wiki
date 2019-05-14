@@ -72,7 +72,15 @@ proxy_mode = True
 workers = 3
 xmlrpc_interface = 127.0.0.1
 
+cp /etc/odoo/odoo.conf /etc/odoo/debug.conf
+vi /etc/odoo/debug.conf # comment the logfile to get the logs in stdout
 mkdir /var/log/odoo
 chown -R odoo:odoo /etc/odoo
 chown -R odoo:odoo /var/log/odoo
+
+# Start Odoo
+su - odoo
+cd /opt/odoo
+. env/bin/activate
+odoo -c /etc/odoo/debug.conf
 ```
