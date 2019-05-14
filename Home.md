@@ -101,4 +101,7 @@ WantedBy=multi-user.target
 
 systemctl daemon-reload
 service odoo start
+systemctl status odoo
+systemctl enable odoo
+systemctl status odoo
 ```
