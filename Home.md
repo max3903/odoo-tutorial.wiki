@@ -28,4 +28,8 @@ pass: odoo
 # Download Odoo source code
 cd /opt
 git clone https://github.com/ursais/template-project -b 11.0 odoo
+chown -R odoo:odoo odoo
+su - odoo
+cd /opt/odoo
+git submodule update --init
 ```
