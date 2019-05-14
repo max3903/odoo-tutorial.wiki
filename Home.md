@@ -16,6 +16,7 @@ createuser -s -d odoo
 psql
 \password odoo
 pass: odoo
+\q
 psql -h localhost -U odoo template1
 
 ```
