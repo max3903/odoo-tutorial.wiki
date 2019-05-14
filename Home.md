@@ -175,15 +175,15 @@ server {
 
 }
 
-cd /etc/nginx/sites-enabled
-ln -s ../sites-available/odoo .
-nginx -t
-service nginx restart
-
 # Generate the SSL certificate
 mkdir /etc/nginx/ssl
 openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
         -subj "/C=US/ST=CA/L=Los Angeles/O=IT/CN=68.183.161.193" \
         -keyout /etc/nginx/ssl/odoo.key \
         -out /etc/nginx/ssl/odoo.crt
+
+cd /etc/nginx/sites-enabled
+ln -s ../sites-available/odoo .
+nginx -t
+service nginx restart
 ```
