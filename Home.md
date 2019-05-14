@@ -166,4 +166,9 @@ server {
     server_name 68.183.161.193;
 
 }
+
+cd /etc/nginx/sites-enabled
+ln -s ../sites-available/odoo .
+nginx -t
+service nginx restart
 ```
