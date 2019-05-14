@@ -35,4 +35,16 @@ cd /opt/odoo
 vi .gitmodules # (replace git@github.com: by https://github.com/)
 git submodule sync
 git submodule update --init
+git status
+
+python3 -m virtualenv -p /usr/bin/python3 env
+pip freeze
+. env/bin/activate
+pip freeze
+
+pip install -r requirements.txt
+cd odoo
+python setup.py install
+
+
 ```
