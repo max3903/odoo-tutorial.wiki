@@ -14,6 +14,8 @@ wkhtmltopdf -V
 su - postgres
 createuser -s -d odoo
 psql
-\passwd odoo
+\password odoo
 pass: odoo
+psql -h localhost -U odoo template1
+
 ```
