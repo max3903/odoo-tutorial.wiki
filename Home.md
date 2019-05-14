@@ -173,6 +173,9 @@ server {
     listen      80;
     server_name 68.183.161.193;
 
+    # Strict Transport Security
+    add_header Strict-Transport-Security max-age=2592000;
+    rewrite ^/.*$ https://$host$request_uri? permanent;
 }
 
 # Generate the SSL certificate
