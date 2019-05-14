@@ -29,6 +29,7 @@ pass: odoo
 cd /opt
 git clone https://github.com/ursais/template-project -b 11.0 odoo
 chown -R odoo:odoo odoo
+apt install python3-virtualenv
 su - odoo
 cd /opt/odoo
 git submodule update --init
