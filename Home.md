@@ -10,7 +10,7 @@ wget https://downloads.wkhtmltopdf.org/0.12/0.12.5/wkhtmltox_0.12.5-1.bionic_amd
 dpkg -i wkhtmltox_0.12.5-1.bionic_amd64.deb
 wkhtmltopdf -V
 
-# PostgreSQL
+# Add PostgreSQL user for Odoo
 su - postgres
 createuser -s -d odoo
 psql
@@ -19,4 +19,7 @@ pass: odoo
 \q
 psql -h localhost -U odoo template1
 
+# Add system user
+adduser odoo
+pass: odoo
 ```
