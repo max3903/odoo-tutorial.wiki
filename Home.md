@@ -32,5 +32,7 @@ chown -R odoo:odoo odoo
 apt install python3-virtualenv
 su - odoo
 cd /opt/odoo
+vi .gitmodules # (replace git@github.com: by https://github.com/)
+git submodule sync
 git submodule update --init
 ```
