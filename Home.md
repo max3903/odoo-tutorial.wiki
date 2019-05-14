@@ -129,6 +129,14 @@ server {
     access_log  /var/log/nginx/odoo.access.log;
     error_log   /var/log/nginx/odoo.error.log;
 
+    # ssl files
+    ssl on;
+    ssl_ciphers                 ALL:!ADH:!MD5:!EXPORT:!SSLv2:RC4+RSA:+HIGH:+MEDIUM;
+    ssl_protocols               TLSv1.2;
+    ssl_prefer_server_ciphers   on;
+    ssl_certificate             /etc/nginx/ssl/odoo.crt;
+    ssl_certificate_key         /etc/nginx/ssl/odoo.key;
+
     # proxy buffers
     proxy_buffers 16 64k;
     proxy_buffer_size 128k;
@@ -171,4 +179,11 @@ cd /etc/nginx/sites-enabled
 ln -s ../sites-available/odoo .
 nginx -t
 service nginx restart
+
+# Generate the SSL certificate
+mkdir /etc/nginx/ssl
+openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+        -subj "/C=US/ST=CA/L=Los Angeles/O=IT/CN=68.183.161.193" \
+        -keyout /etc/nginx/ssl/odoo.key \
+        -out /etc/nginx/ssl/odoo.crt
 ```
